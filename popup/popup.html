@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Shield</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Focus Shield</h1>
+      <label class="switch" title="Pause all hiding">
+        <input type="checkbox" id="master" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div class="controls">
+      <select id="siteSelect" title="Site"></select>
+    </div>
+
+    <ul id="featureList"></ul>
+    <p id="empty" class="empty">No features for this site.</p>
+
+    <script src="../presets.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
