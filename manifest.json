@@ -3,6 +3,16 @@
   "name": "Focus Shield",
   "version": "0.1.0",
   "description": "Hide distracting sections, icons, and elements on any page to stay focused.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "focus-shield@jee.dev",
+      "strict_min_version": "100.0",
+      "data_collection_permissions": {
+        "required": ["none"],
+        "optional": []
+      }
+    }
+  },
   "permissions": ["storage", "tabs"],
   "action": {
     "default_popup": "popup/popup.html",
@@ -14,7 +24,8 @@
     }
   },
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
   },
   "content_scripts": [
     {
