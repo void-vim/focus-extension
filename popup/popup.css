@@ -72,8 +72,58 @@ select {
   margin-top: 10px;
 }
 
-.empty.hidden {
-  display: none;
+.custom {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.custom input {
+  flex: 1;
+  background: #22252c;
+  border: 1px solid #33373f;
+  border-radius: 6px;
+  color: #ebdbb2;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.custom button {
+  background: #8ec07c;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#customList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+#customList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #1e2128;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+#customList button {
+  background: transparent;
+  color: #fe8019;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
 }
 
 .switch {

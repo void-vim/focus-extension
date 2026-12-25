@@ -6,8 +6,10 @@
 
 const TOGGLES_KEY = 'fsToggles';
 const MASTER_KEY = 'fsEnabled';
+const CUSTOM_KEY = 'fsCustom';
 
 let toggles = {};
+let custom = {};
 let currentSite = '';
 
 function normalizeHost(hostname) {
@@ -81,17 +83,41 @@ function renderFeatures() {
   empty.classList.toggle('hidden', features.length > 0);
 }
 
+function renderCustom() {
+  const list = document.getElementById('customList');
+  list.textContent = '';
+  const selectors = Array.isArray(custom[currentSite]) ? custom[currentSite] : [];
+  for (const sel of selectors) {
+    const li = document.createElement('li');
+    const span = document.createElement('span');
+    span.className = 'feature-label';
+    span.textContent = sel;
+    const btn = document.createElement('button');
+    btn.textContent = '×';
+    btn.addEventListener('click', async () => {
+      const next = selectors.filter((s) => s !== sel);
+      custom = { ...custom, [currentSite]: next };
+      await chrome.storage.sync.set({ [CUSTOM_KEY]: custom });
+      renderCustom();
+    });
+    li.append(span, btn);
+    list.append(li);
+  }
+}
+
 async function applyAutoDetect() {
   const host = await getActiveTabHost();
   if (!host) return;
   currentSite = host;
   renderSiteSelect();
   renderFeatures();
+  renderCustom();
 }
 
 async function init() {
   const data = await chrome.storage.sync.get([TOGGLES_KEY, MASTER_KEY]);
   toggles = data[TOGGLES_KEY] && typeof data[TOGGLES_KEY] === 'object' ? data[TOGGLES_KEY] : {};
+  custom = data[CUSTOM_KEY] && typeof data[CUSTOM_KEY] === 'object' ? data[CUSTOM_KEY] : {};
   document.getElementById('master').checked = data[MASTER_KEY] !== false;
 
   const host = await getActiveTabHost();
@@ -99,6 +125,7 @@ async function init() {
 
   renderSiteSelect();
   renderFeatures();
+  renderCustom();
 
   document.getElementById('master').addEventListener('change', async () => {
     const checked = document.getElementById('master').checked;
@@ -108,6 +135,19 @@ async function init() {
   document.getElementById('siteSelect').addEventListener('change', () => {
     currentSite = document.getElementById('siteSelect').value;
     renderFeatures();
+    renderCustom();
+  });
+
+  document.getElementById('customAdd').addEventListener('click', async () => {
+    const input = document.getElementById('customInput');
+    const val = input.value.trim();
+    if (!val) return;
+    const list = Array.isArray(custom[currentSite]) ? [...custom[currentSite]] : [];
+    if (!list.includes(val)) list.push(val);
+    custom = { ...custom, [currentSite]: list };
+    await chrome.storage.sync.set({ [CUSTOM_KEY]: custom });
+    input.value = '';
+    renderCustom();
   });
 
   chrome.tabs.onActivated.addListener(() => applyAutoDetect());
